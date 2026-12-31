@@ -37,6 +37,9 @@ class GraphArea(Gtk.GLArea):
 
     def __init__(self):
         super().__init__()
+        self.set_allowed_apis(Gdk.GLAPI.GL)
+        self.set_required_version(3, 3)
+
         self.scale = self._target_scale = self.INIT_SCALE
         self._translation = np.array([0, 0], 'f')
         self.vertex_template = jinja_env.get_template('vertex.glsl')
