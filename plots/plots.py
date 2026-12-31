@@ -31,6 +31,7 @@ import importlib.resources as resources
 class Plots(Adw.Application):
     def __init__(self):
         super().__init__(application_id="com.github.alexhuntley.Plots")
+        self.window = None
         self.rows = []
         self.slider_rows = []
         self.history = []
@@ -42,6 +43,10 @@ class Plots(Adw.Application):
         plots.i18n.bind()
 
     def do_activate(self):
+        if self.window:
+            self.window.present()
+            return
+
         builder = Gtk.Builder()
         builder.add_from_string(utils.read_ui_file("plots.ui"))
 
